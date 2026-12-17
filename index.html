@@ -1,0 +1,131 @@
+
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Чили Авто — AUTO AI</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#101522;color:#fff;font-family:Arial,sans-serif}
+header{padding:24px 18px;background:#1b2639;border-bottom:1px solid #35435c}
+h1{margin:0;color:#65b5ff}
+header p{color:#aab8ca;margin-bottom:0}
+main{padding:16px;max-width:750px;margin:auto}
+.stats{display:grid;grid-template-columns:repeat(2,1fr);gap:12px}
+.card{background:#1b2639;border:1px solid #35435c;border-radius:13px;padding:17px;margin-bottom:14px}
+.number{font-size:28px;font-weight:bold;color:#65b5ff}
+h2{font-size:18px;margin-top:0}
+input,button,textarea{width:100%;padding:13px;border-radius:9px;margin:6px 0;border:1px solid #47546b;font-size:15px}
+input,textarea{background:#111a2a;color:white}
+button{background:#2379d1;color:white;border:0;font-weight:bold}
+button:active{opacity:.8}
+.item{padding:12px 0;border-bottom:1px solid #35435c;overflow-wrap:anywhere}
+small{color:#aab8ca}
+footer{text-align:center;color:#8e9bb0;padding:25px}
+</style>
+</head>
+<body>
+<header>
+<h1>🚗 ЧИЛИ АВТО</h1>
+<p>AUTO AI · Личный кабинет Виктора</p>
+</header>
+<main>
+<div class="card">
+<h2>👋 Добро пожаловать!</h2>
+<p>Панель управления автосалоном в Челябинске.</p>
+<p>Менеджер: <b>Виктор</b></p>
+<small>Демонстрационная версия кабинета</small>
+</div>
+
+<div class="stats">
+<div class="card">
+<div class="number" id="carsCount">0</div>
+<small>Объявления</small>
+</div>
+<div class="card">
+<div class="number" id="clientsCount">0</div>
+<small>Клиенты</small>
+</div>
+<div class="card">
+<div class="number">0</div>
+<small>Звонки</small>
+</div>
+<div class="card">
+<div class="number">0</div>
+<small>Встречи</small>
+</div>
+</div>
+
+<div class="card">
+<h2>🚘 Добавить объявление</h2>
+<input id="carLink" placeholder="Вставь ссылку на Авито">
+<button onclick="addCar()">Добавить объявление</button>
+<div id="carsList"></div>
+</div>
+
+<div class="card">
+<h2>👤 Добавить клиента</h2>
+<input id="clientName" placeholder="Имя клиента">
+<input id="clientPhone" placeholder="Телефон">
+<textarea id="clientNote" placeholder="Интерес и комментарий"></textarea>
+<button onclick="addClient()">Сохранить клиента</button>
+<div id="clientsList"></div>
+</div>
+
+<div class="card">
+<h2>🤖 Виктор — менеджер</h2>
+<p>Статус: <b style="color:#ffca66">Ожидает подключения</b></p>
+<p>Сценарий: комиссионная продажа автомобиля.</p>
+<p>Город: Челябинск.</p>
+<p>Бот: @Chili_Auto_bot</p>
+</div>
+
+<div class="card">
+<h2>📞 Телефония</h2>
+<p>Телефония ещё не подключена.</p>
+<p>Автоматические рекламные звонки не запускаются.</p>
+</div>
+
+</main>
+<footer>Чили Авто © 2026 · AUTO AI</footer>
+
+<script>
+let cars=JSON.parse(localStorage.getItem('cars')||'[]');
+let clients=JSON.parse(localStorage.getItem('clients')||'[]');
+
+function render(){
+document.getElementById('carsCount').textContent=cars.length;
+document.getElementById('clientsCount').textContent=clients.length;
+document.getElementById('carsList').innerHTML=cars.map((x,i)=>
+`<div class="item">${i+1}. <a style="color:#65b5ff" href="${x}" target="_blank">${x}</a></div>`).join('');
+document.getElementById('clientsList').innerHTML=clients.map((x,i)=>
+`<div class="item"><b>${escapeText(x.name)}</b><br>${escapeText(x.phone)}<br><small>${escapeText(x.note)}</small></div>`).join('');
+}
+function escapeText(s){
+return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+}
+function addCar(){
+let link=document.getElementById('carLink').value.trim();
+if(!/^https?:\/\//i.test(link)){alert('Вставь корректную ссылку');return;}
+cars.push(link);
+localStorage.setItem('cars',JSON.stringify(cars));
+document.getElementById('carLink').value='';
+render();
+}
+function addClient(){
+let name=document.getElementById('clientName').value.trim();
+let phone=document.getElementById('clientPhone').value.trim();
+let note=document.getElementById('clientNote').value.trim();
+if(!name||!phone){alert('Заполни имя и телефон');return;}
+clients.push({name,phone,note});
+localStorage.setItem('clients',JSON.stringify(clients));
+document.getElementById('clientName').value='';
+document.getElementById('clientPhone').value='';
+document.getElementById('clientNote').value='';
+render();
+}
+render();
+</script>
+</body>
+</html>
